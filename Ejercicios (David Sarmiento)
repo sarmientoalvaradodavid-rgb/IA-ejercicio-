@@ -1,0 +1,95 @@
+Ejercicio 1: Invertir una Lista
+`prolog
+invertir([], []).
+invertir([Cabeza|Cola], ListaInvertida) :-
+    invertir(Cola, ColaInvertida),
+    append(ColaInvertida, [Cabeza], ListaInvertida).
+
+- Caso base: la lista vacía se invierte en lista vacía.  
+- Caso recursivo: se invierte la cola y se añade la cabeza al final.  
+
+Prueba:
+
+ invertir([a, b, c, d], Resultado).
+Resultado = [d, c, b, a].
+
+
+
+ Ejercicio 2: Suma de Elementos Numéricos
+
+sumar_lista([], 0).
+sumar_lista([Cabeza|Cola], SumaTotal) :-
+    sumar_lista(Cola, SumaCola),
+    SumaTotal is Cabeza + SumaCola.
+`
+- Caso base: la suma de una lista vacía es 0.  
+- Caso recursivo: suma la cabeza con la suma de la cola.  
+
+Prueba:
+
+?- sumar_lista([10, 5, 2, 3], Total).
+Total = 20.
+`
+
+
+ Ejercicio 3: Último Elemento
+
+ultimo_elemento([Elemento], Elemento).
+ultimoelemento([|Cola], Elemento) :-
+    ultimo_elemento(Cola, Elemento).
+
+- Caso base: si la lista tiene un solo elemento, ese es el último.  
+- Caso recursivo: se descarta la cabeza y se busca en la cola.  
+
+Prueba:
+
+ ultimo_elemento([prolog, ia, logica], Ultimo).
+Ultimo = logica.
+
+
+
+ Ejercicio 4: Filtro de Elementos (Mayor que N)
+
+filtrarmayores([], , []).
+filtrar_mayores([Cabeza|Cola], N, [Cabeza|Resultado]) :-
+    Cabeza > N,
+    filtrar_mayores(Cola, N, Resultado).
+filtrar_mayores([Cabeza|Cola], N, Resultado) :-
+    Cabeza =< N,
+    filtrar_mayores(Cola, N, Resultado).
+
+- Caso base: lista vacía → resultado vacío.  
+- Caso recursivo: se incluye el elemento si es mayor que N, si no, se descarta.  
+
+Prueba:
+
+ filtrar_mayores([10, 3, 15, 7, 20], 10, Resultado).
+Resultado = [15, 20].
+
+
+
+ Ejercicio 5: Parentesco (Hermano/a)
+
+% Hechos de ejemplo:
+progenitor(juan, ana).
+progenitor(juan, pedro).
+progenitor(maria, ana).
+progenitor(maria, pedro).
+
+hombre(pedro).
+mujer(ana).
+
+% Regla de hermanos:
+es_hermano(X, Y) :-
+    progenitor(P, X),
+    progenitor(P, Y),
+    X \= Y.
+
+- Dos personas son hermanos si comparten al menos un progenitor y no son la misma persona.  
+- Puedes extender con hombre(X) y mujer(Y) si quieres diferenciar hermano/hermana.  
+
+Prueba:
+
+?- es_hermano(ana, pedro).
+true.
+
